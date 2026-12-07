@@ -14,16 +14,6 @@ dist-ssr
 .env
 .env.local
 
-# Unused classroom exercises
-src/ArraysObjects.jsx
-src/List.jsx
-src/Form.jsx
-src/FullName.jsx
-src/Use.jsx
-src/Map.jsx
-src/ConditionalComponent.jsx
-src/MultipleState.jsx
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
