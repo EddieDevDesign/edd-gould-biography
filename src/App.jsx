@@ -5,6 +5,7 @@ import ReadingProgress from "./ReadingProgress";
 import BackToTop from "./BackToTop";
 import FeaturedIntro from "./FeaturedIntro";
 import Milestones from "./Milestones";
+import ArticleSearch from "./ArticleSearch";
 import Introduction from "./Introduction";
 import Avatar from "./Avatar";
 import Contents from "./Contents";
@@ -72,6 +73,8 @@ function App() {
       </div>
 
       <Milestones />
+
+      <ArticleSearch />
 
       <div className="article-layout">
         <aside className="sidebar">
