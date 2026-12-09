@@ -6,6 +6,7 @@ import BackToTop from "./BackToTop";
 import FeaturedIntro from "./FeaturedIntro";
 import Milestones from "./Milestones";
 import ArticleSearch from "./ArticleSearch";
+import { SearchProvider } from "./SearchContext";
 import Introduction from "./Introduction";
 import Avatar from "./Avatar";
 import Contents from "./Contents";
@@ -49,57 +50,59 @@ function App() {
   }
 
   return (
-    <div className="App">
-      <ReadingProgress />
-      <Heading name="Edd Gould" />
+    <SearchProvider>
+      <div className="App">
+        <ReadingProgress />
+        <Heading name="Edd Gould" />
 
-      <div className="featured-section">
-        <div className="photo-section">
-          <Avatar picture={pictures[pictureIndex]} />
+        <div className="featured-section">
+          <div className="photo-section">
+            <Avatar picture={pictures[pictureIndex]} />
 
-          <button
-            type="button"
-            className="picture-button"
-            onClick={changePicture}
-          >
-            Change Picture
-          </button>
-          <span className="picture-counter">
-            {pictureIndex + 1} / {pictures.length}
-          </span>
+            <button
+              type="button"
+              className="picture-button"
+              onClick={changePicture}
+            >
+              Change Picture
+            </button>
+            <span className="picture-counter">
+              {pictureIndex + 1} / {pictures.length}
+            </span>
+          </div>
+
+          <FeaturedIntro />
         </div>
 
-        <FeaturedIntro />
+        <Milestones />
+
+        <ArticleSearch />
+
+        <div className="article-layout">
+          <aside className="sidebar">
+            <Contents contents={contents} />
+          </aside>
+
+          <main className="article-content">
+            <Introduction />
+            <EarlyLife />
+            <Career />
+            <CulturalImpact />
+            <IllnessAndDeath />
+            <Legacy />
+            <Filmography />
+            <References />
+            <ExternalLinks />
+          </main>
+
+          <aside className="article-info">
+            <QuickFacts />
+          </aside>
+        </div>
+        <Footer />
+        <BackToTop />
       </div>
-
-      <Milestones />
-
-      <ArticleSearch />
-
-      <div className="article-layout">
-        <aside className="sidebar">
-          <Contents contents={contents} />
-        </aside>
-
-        <main className="article-content">
-          <Introduction />
-          <EarlyLife />
-          <Career />
-          <CulturalImpact />
-          <IllnessAndDeath />
-          <Legacy />
-          <Filmography />
-          <References />
-          <ExternalLinks />
-        </main>
-
-        <aside className="article-info">
-          <QuickFacts />
-        </aside>
-      </div>
-      <Footer />
-      <BackToTop />
-    </div>
+    </SearchProvider>
   );
 }
 

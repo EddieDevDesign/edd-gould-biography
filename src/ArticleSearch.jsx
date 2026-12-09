@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from "react";
-import { highlightMatches, clearHighlights } from "./searchHighlight";
+import { useArticleSearch } from "./SearchContext";
 
 function ArticleSearch() {
-  const [query, setQuery] = useState("");
+  const { query, setQuery } = useArticleSearch();
   const [results, setResults] = useState([]);
   const [currentMatch, setCurrentMatch] = useState(0);
   const [totalMatches, setTotalMatches] = useState(0);
@@ -10,7 +10,9 @@ function ArticleSearch() {
   const matchesRef = useRef([]);
 
   useEffect(() => {
-    const matches = highlightMatches(query);
+    const matches = Array.from(
+      document.querySelectorAll(".article-content mark.search-match"),
+    );
 
     matchesRef.current = matches;
     setTotalMatches(matches.length);
@@ -21,8 +23,9 @@ function ArticleSearch() {
     }
 
     return () => {
-      matchesRef.current = [];
-      clearHighlights();
+      matches.forEach((match) => {
+        match.classList.remove("active-match");
+      });
     };
   }, [query]);
 
