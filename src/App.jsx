@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import Heading from "./Heading";
 import ReadingProgress from "./ReadingProgress";
 import BackToTop from "./BackToTop";
@@ -8,7 +6,7 @@ import Milestones from "./Milestones";
 import ArticleSearch from "./ArticleSearch";
 import { SearchProvider } from "./SearchContext";
 import Introduction from "./Introduction";
-import Avatar from "./Avatar";
+import PhotoGallery from "./PhotoGallery";
 import Contents from "./Contents";
 import EarlyLife from "./EarlyLife";
 import Career from "./Career";
@@ -39,18 +37,7 @@ const contents = [
   { title: "External links", id: "external-links" },
 ];
 
-const pictures = [
-  "https://upload.wikimedia.org/wikipedia/en/0/06/Edd_Gould_of_Eddsworld.jpg",
-  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfun8S_jGBWgst-vAUKbSFZFl4P5hSkjpf1nPw3kDnbA&s=10",
-];
-
 function App() {
-  const [pictureIndex, setPictureIndex] = useState(0);
-
-  function changePicture() {
-    setPictureIndex((previousIndex) => (previousIndex + 1) % pictures.length);
-  }
-
   return (
     <ThemeProvider>
       <SearchProvider>
@@ -60,20 +47,7 @@ function App() {
           <ThemeToggle />
 
           <div className="featured-section">
-            <div className="photo-section">
-              <Avatar picture={pictures[pictureIndex]} />
-
-              <button
-                type="button"
-                className="picture-button"
-                onClick={changePicture}
-              >
-                Change Picture
-              </button>
-              <span className="picture-counter">
-                {pictureIndex + 1} / {pictures.length}
-              </span>
-            </div>
+            <PhotoGallery />
 
             <FeaturedIntro />
           </div>
