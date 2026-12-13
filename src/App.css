@@ -312,6 +312,61 @@ html {
   }
 }
 
+.milestone-details-button {
+  margin-top: 15px;
+  padding: 8px 12px;
+  width: 100%;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+
+  background-color: var(--surface-bg);
+  color: var(--accent-strong);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.milestone-details-button:hover {
+  background-color: var(--surface-muted);
+  border-color: var(--accent);
+}
+
+.milestone-details-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.milestone-details-panel {
+  margin-top: 20px;
+  padding: 20px 25px;
+
+  background-color: var(--surface-muted);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+}
+
+.milestone-details-panel h3 {
+  margin-top: 0;
+  color: var(--accent-strong);
+  font-family: Georgia, serif;
+}
+
+.milestone-details-panel p {
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+.milestone-details-panel a {
+  color: var(--accent-strong);
+  font-weight: 500;
+}
+
+.milestone-details-panel a:hover {
+  text-decoration: underline;
+}
+
 .article-search {
   background-color: var(--surface-muted);
   border: 1px solid var(--border-color);
