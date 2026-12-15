@@ -68,30 +68,23 @@ function Milestones() {
                 ? "Hide details"
                 : "More details"}
             </button>
-          </div>
-        ))}
-      </div>
 
-      {selectedMilestone !== null && (
-        <div className="milestone-details-panel" id="milestone-details-panel">
-          {milestones
-            .filter((milestone) => milestone.year === selectedMilestone)
-            .map((milestone) => (
+            {selectedMilestone === milestone.year && (
               <div
-                key={milestone.year}
+                className="milestone-details-panel"
                 id={`milestone-details-${milestone.year}`}
               >
-                <h3>
+                <h5>
                   {milestone.year} — {milestone.title}
-                </h3>
-
+                </h5>
                 <p>{milestone.details}</p>
 
                 <a href={milestone.link}>Read more in the biography</a>
               </div>
-            ))}
-        </div>
-      )}
+            )}
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
