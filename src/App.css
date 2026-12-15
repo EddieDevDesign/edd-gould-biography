@@ -204,6 +204,36 @@ html {
   border-color: var(--border-color);
 }
 
+.photo-metadata {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.photo-metadata p {
+  margin: 5px 0;
+}
+
+.photo-metadata strong {
+  color: var(--text-primary);
+}
+
+.photo-metadata a {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.photo-lightbox {
+  overflow-y: auto;
+}
+
 .search-navigation-buttons button:hover,
 .picture-button:hover,
 .filter-button:hover {
